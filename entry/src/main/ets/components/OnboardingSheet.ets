@@ -250,14 +250,7 @@ export struct OnboardingSheet {
   }
 
   build() {
-    Stack({ alignContent: Alignment.Center }) {
-      Column()
-        .width('100%')
-        .height('100%')
-        .backgroundColor($r('app.color.scrim'))
-        .backdropBlur(10)
-
-      Column({ space: 16 }) {
+    Column({ space: 16 }) {
         Row({ space: 10 }) {
           Column() {
             Text(this.name.length > 0 ? this.name.substring(0, 1) : '我')
@@ -324,16 +317,11 @@ export struct OnboardingSheet {
           .textAlign(TextAlign.Center)
           .accessibilityText('跳过建档，先看看')
           .onClick(() => this.onSkip())
-      }
-      .width('90%')
-      .constraintSize({ maxWidth: 440 })
-      .padding({ left: 22, right: 22, top: 22, bottom: 16 })
-      .borderRadius(22)
-      .backgroundColor($r('app.color.bg_elevated'))
-      .border({ width: 0.8, color: $r('app.color.card_border') })
-      .alignItems(HorizontalAlign.Start)
+      
     }
     .width('100%')
-    .height('100%')
+    .padding({ left: 20, right: 20, top: 24, bottom: 20 })
+    .backgroundColor($r('app.color.bg_elevated'))
+    .alignItems(HorizontalAlign.Start)
   }
 }

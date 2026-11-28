@@ -338,6 +338,29 @@ struct Index {
       .margin({ top: 24 })
 
       Blank()
+      Stack()
+        .width(1)
+        .height(1)
+        .opacity(0)
+        .bindSheet(this.store.initialized && !this.store.privacyAccepted, this.privacySheet(), {
+          height: '86%',
+          dragBar: true,
+          showClose: false,
+          preferType: SheetType.BOTTOM,
+          backgroundColor: $r('app.color.bg_sheet')
+        })
+      Stack()
+        .width(1)
+        .height(1)
+        .opacity(0)
+        .bindSheet(this.store.privacyAccepted && !this.store.settings.onboarded, this.onboardingSheet(), {
+          height: SheetSize.LARGE,
+          dragBar: true,
+          showClose: false,
+          preferType: SheetType.BOTTOM,
+          backgroundColor: $r('app.color.bg_sheet')
+        })
+
     }
     .width('100%')
     .height('100%')
@@ -382,6 +405,35 @@ struct Index {
     return 'sm';
   }
 
+  @Builder
+  privacySheet() {
+    ConsentDialog({
+      onAccept: () => {
+        this.store.acceptPrivacy().catch(() => {
+        });
+      },
+      onDecline: () => {
+        const ctx = this.getUIContext().getHostContext() as common.UIAbilityContext;
+        ctx.terminateSelf();
+      },
+      onOpenDoc: (docType: string) => this.openLegal(docType as DocType)
+    })
+  }
+
+  @Builder
+  onboardingSheet() {
+    OnboardingSheet({
+      onDone: (name: string, relation: Relation, gender: Gender, birthDate: string) => {
+        this.store.finishOnboarding(name, relation, gender, birthDate).catch(() => {
+        });
+      },
+      onSkip: () => {
+        this.store.finishOnboarding('我', 'SELF', 'UNKNOWN', '').catch(() => {
+        });
+      }
+    })
+  }
+
   build() {
     Stack() {
       Column() {
@@ -408,36 +460,33 @@ struct Index {
       .alignItems(HorizontalAlign.Center)
       .backgroundColor($r('app.color.bg_page'))
 
-      if (this.store.initialized && !this.store.privacyAccepted) {
-        ConsentDialog({
-          onAccept: () => {
-            this.store.acceptPrivacy().catch(() => {
-            });
-          },
-          onDecline: () => {
-            const ctx = this.getUIContext().getHostContext() as common.UIAbilityContext;
-            ctx.terminateSelf();
-          },
-          onOpenDoc: (docType: string) => this.openLegal(docType as DocType)
-        })
-      }
-
-      if (this.store.privacyAccepted && !this.store.settings.onboarded) {
-        OnboardingSheet({
-          onDone: (name: string, relation: Relation, gender: Gender, birthDate: string) => {
-            this.store.finishOnboarding(name, relation, gender, birthDate).catch(() => {
-            });
-          },
-          onSkip: () => {
-            this.store.finishOnboarding('我', 'SELF', 'UNKNOWN', '').catch(() => {
-            });
-          }
-        })
-      }
 
       if (this.store.appLocked) {
         this.lockScreen()
       }
+      Stack()
+        .width(1)
+        .height(1)
+        .opacity(0)
+        .bindSheet(this.store.initialized && !this.store.privacyAccepted, this.privacySheet(), {
+          height: '86%',
+          dragBar: true,
+          showClose: false,
+          preferType: SheetType.BOTTOM,
+          backgroundColor: $r('app.color.bg_sheet')
+        })
+      Stack()
+        .width(1)
+        .height(1)
+        .opacity(0)
+        .bindSheet(this.store.privacyAccepted && !this.store.settings.onboarded, this.onboardingSheet(), {
+          height: SheetSize.LARGE,
+          dragBar: true,
+          showClose: false,
+          preferType: SheetType.BOTTOM,
+          backgroundColor: $r('app.color.bg_sheet')
+        })
+
     }
     .width('100%')
     .height('100%')
@@ -460,5 +509,6 @@ struct Index {
         this.showScan = false;
       }
     })
+
   }
 }

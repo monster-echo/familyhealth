@@ -42,15 +42,7 @@ export struct ConsentDialog {
   }
 
   build() {
-    Stack({ alignContent: Alignment.Center }) {
-      // 遮罩：深色下也保持足够的对比度
-      Column()
-        .width('100%')
-        .height('100%')
-        .backgroundColor($r('app.color.scrim'))
-        .backdropBlur(10)
-
-      Column({ space: 14 }) {
+    Column({ space: 14 }) {
         Row({ space: 10 }) {
           Column() {
             Image($r('app.media.ic_shield'))
@@ -131,16 +123,11 @@ export struct ConsentDialog {
           .layoutWeight(1)
         }
         .width('100%')
-      }
-      .width('90%')
-      .constraintSize({ maxWidth: 460 })
-      .padding({ left: 22, right: 22, top: 22, bottom: 20 })
-      .borderRadius(22)
-      .backgroundColor($r('app.color.bg_elevated'))
-      .border({ width: 0.8, color: $r('app.color.card_border') })
-      .alignItems(HorizontalAlign.Start)
+      
     }
     .width('100%')
-    .height('100%')
+    .padding({ left: 20, right: 20, top: 24, bottom: 20 })
+    .backgroundColor($r('app.color.bg_elevated'))
+    .alignItems(HorizontalAlign.Start)
   }
 }
