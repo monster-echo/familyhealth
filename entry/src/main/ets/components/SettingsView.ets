@@ -462,6 +462,7 @@ export struct SettingsView {
           .padding({ left: Ds.gutter, right: Ds.gutter, top: 2, bottom: 28 })
           .alignItems(HorizontalAlign.Start)
         }
+      .align(Alignment.Top)
         .layoutWeight(1)
         .width('100%')
         .align(Alignment.TopStart)

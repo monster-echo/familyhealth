@@ -893,6 +893,7 @@ export struct ScanSheet {
         .padding({ left: Ds.gutter, right: Ds.gutter, top: 4, bottom: 16 })
         .alignItems(HorizontalAlign.Start)
       }
+      .align(Alignment.Top)
       .layoutWeight(1)
       .width('100%')
       .align(Alignment.TopStart)

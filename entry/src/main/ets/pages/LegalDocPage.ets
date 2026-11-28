@@ -142,6 +142,7 @@ struct LegalDocPage {
         .padding({ left: Ds.gutter, right: Ds.gutter, top: 6 })
         .alignItems(HorizontalAlign.Start)
       }
+      .align(Alignment.Top)
       .layoutWeight(1)
       .width('100%')
       .align(Alignment.TopStart)

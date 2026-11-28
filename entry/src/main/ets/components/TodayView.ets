@@ -409,6 +409,7 @@ export struct TodayView {
       .height(38)
       .alignItems(VerticalAlign.Center)
     }
+      .align(Alignment.Top)
     .scrollable(ScrollDirection.Horizontal)
     .scrollBar(BarState.Off)
     .width('100%')
@@ -444,7 +445,7 @@ export struct TodayView {
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .width('100%')
     }
-    .constraintSize({ minWidth: 76, maxWidth: 108 })
+    .constraintSize({ minWidth: 76, maxWidth: 96 })
     .padding({ left: 8, right: 8, top: 6, bottom: 6 })
     .borderRadius(10)
     .backgroundColor(this.isChipSelected(item)
@@ -607,6 +608,7 @@ export struct TodayView {
             }, (item: DoseItem) => item.dose.id)
           }
         }
+      .align(Alignment.Top)
         .scrollable(ScrollDirection.Horizontal)
         .scrollBar(BarState.Off)
         .width('100%')
@@ -898,6 +900,7 @@ export struct TodayView {
         .padding({ left: Ds.gutter, right: Ds.gutter, top: 4, bottom: 24 })
         .alignItems(HorizontalAlign.Start)
       }
+      .align(Alignment.Top)
       .layoutWeight(1)
       .width('100%')
       .align(Alignment.TopStart)
@@ -994,6 +997,7 @@ export struct TodayView {
         .padding({ left: Ds.gutter, right: Ds.gutter, top: 4, bottom: 28 })
         .alignItems(HorizontalAlign.Start)
       }
+      .align(Alignment.Top)
       .layoutWeight(1)
       .width('100%')
       .align(Alignment.TopStart)

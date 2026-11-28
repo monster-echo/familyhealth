@@ -748,6 +748,7 @@ struct PlanEditPage {
         .padding({ left: Ds.gutter, right: Ds.gutter, top: 4, bottom: 24 })
         .alignItems(HorizontalAlign.Start)
       }
+      .align(Alignment.Top)
       .layoutWeight(1)
       .width('100%')
       .align(Alignment.TopStart)

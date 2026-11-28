@@ -11,6 +11,8 @@
 - 备案号：粤ICP备2026058800号-1A
 - 运营者：深圳市中贝科技有限公司
 
+> 本机验证（2026-11-28）：DevEco Studio 6.1.1 + HarmonyOS 6.1.1 SDK / API 24 构建通过；`build-profile.json5` 的 target/compile SDK 为 `6.1.1(24)`，`modelVersion` 为 `5.0.0`。
+
 ---
 
 ## 它能做什么

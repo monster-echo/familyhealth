@@ -566,7 +566,7 @@ export struct MemberChip {
   build() {
     Row({ space: 6 }) {
       AvatarBadge({ name: this.name, preset: this.preset, selected: false, avatarSize: 22 })
-      Text(this.name)
+      Text(this.name === '我' ? '本人' : this.name)
         .fontSize(Ds.control())
         .fontWeight(this.selected ? FontWeight.Medium : FontWeight.Regular)
         .fontColor(this.selected ? $r('app.color.on_brand') : $r('app.color.text_primary'))
@@ -583,7 +583,7 @@ export struct MemberChip {
     .padding({ left: 4, right: 12 })
     .borderRadius(Ds.radiusPill)
     .backgroundColor(this.selected ? $r('app.color.brand_primary') : $r('app.color.bg_fill'))
-    .accessibilityText(this.name)
+    .accessibilityText(this.name === '我' ? '本人' : this.name)
     .onClick(() => this.onTap())
   }
 }

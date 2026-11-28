@@ -117,6 +117,13 @@ jobs:
           test -f "$HOME/harmony-cli/toolchain-version" || { echo "::error::toolchain unpack failed"; exit 1; }
           test -f "$HOME/harmony-cli/sdk/default/sdk-pkg.json" || { echo "::error::sdk-pkg.json missing"; exit 1; }
 
+      - name: Align CI SDK with toolchain
+        run: |
+          set -euo pipefail
+          sed -i '' -e 's/"targetSdkVersion": "[^"]*"/"targetSdkVersion": "26.0.0"/' build-profile.json5
+          sed -i '' -e 's/"compileSdkVersion": "[^"]*"/"compileSdkVersion": "26.0.0"/' build-profile.json5
+          sed -i '' -e 's/"modelVersion": "[^"]*"/"modelVersion": "26.0.0"/' oh-package.json5 hvigor/hvigor-config.json5
+
       - name: Extract version
         id: version
         run: |
