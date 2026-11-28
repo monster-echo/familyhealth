@@ -388,30 +388,22 @@ export struct SearchBox {
   }
 
   build() {
-    Row({ space: 8 }) {
-      Image($r('app.media.ic_search'))
-        .width(15)
-        .height(15)
-        .fillColor($r('app.color.text_tertiary'))
-      TextInput({ text: this.text, placeholder: this.placeholder })
-        .layoutWeight(1)
-        .height(36)
-        .padding(0)
-        .backgroundColor(Color.Transparent)
-        .fontSize(Ds.fs(14))
+    Column() {
+      Search({ value: this.text, placeholder: this.placeholder })
+        .width('100%')
+        .height(40)
+        .borderRadius(20)
+        .backgroundColor($r('app.color.bg_fill'))
+        .placeholderFont({ size: Ds.fs(14) })
+        .textFont({ size: Ds.fs(14) })
         .fontColor($r('app.color.text_primary'))
         .placeholderColor($r('app.color.text_tertiary'))
-        .placeholderFont({ size: Ds.fs(14) })
         .onChange((text: string) => {
           this.text = text;
           this.onSearch(text);
         })
     }
     .width('100%')
-    .height(36)
-    .padding({ left: 12, right: 12 })
-    .borderRadius(18)
-    .backgroundColor($r('app.color.bg_fill'))
   }
 }
 

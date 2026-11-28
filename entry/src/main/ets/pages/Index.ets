@@ -134,8 +134,8 @@ struct Index {
   tabItem(index: number) {
     Column({ space: 3 }) {
       Image(this.tabIcon(index))
-        .width(23)
-        .height(23)
+        .width(24)
+        .height(24)
         .fillColor(this.activeTab === index ? $r('app.color.brand_primary') : $r('app.color.text_tertiary'))
       Text(this.tabLabel(index))
         .fontSize(Ds.tiny())
@@ -143,7 +143,7 @@ struct Index {
         .fontColor(this.activeTab === index ? $r('app.color.brand_primary') : $r('app.color.text_tertiary'))
     }
     .layoutWeight(1)
-    .height(54)
+    .height(56)
     .justifyContent(FlexAlign.Center)
     .accessibilityText(this.tabLabel(index))
     .onClick(() => {

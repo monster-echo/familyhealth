@@ -928,10 +928,6 @@ export struct TodayView {
 
   build() {
     Column() {
-      if (this.store.settings.liveViewEnabled && this.store.todayTotal > 0) {
-        this.liveCapsule()
-      }
-
       NavBar({
         title: '今日',
         showLock: true,
