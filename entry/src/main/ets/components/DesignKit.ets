@@ -19,6 +19,7 @@ export struct NavBar {
   @Param showLock: boolean = true;
   @Param trailingIcon: Resource | undefined = undefined;
   @Param trailingText: string = '';
+  @Param trailingLabel: string = '操作';
   @Param onTrailing: () => void = () => {
   };
   @Param onLock: () => void = () => {
@@ -71,7 +72,7 @@ export struct NavBar {
         .height(36)
         .backgroundColor($r('app.color.lock_bg'))
         .onClick(() => this.onTrailing())
-        .accessibilityText('操作')
+        .accessibilityText(this.trailingLabel)
       }
     }
     .width('100%')

@@ -401,7 +401,7 @@ export struct TodayView {
           })
         }, (member: FamilyMember) => member.id)
         IconButton({
-          icon: $r('app.media.ic_plus'),
+          icon: $r('app.media.ic_person_add'),
           label: '新建家庭成员',
           onTap: () => this.onNewMember()
         })
@@ -931,7 +931,8 @@ export struct TodayView {
       NavBar({
         title: '今日',
         showLock: true,
-        trailingIcon: $r('app.media.ic_plus'),
+        trailingIcon: $r('app.media.ic_pill'),
+        trailingLabel: '用药计划',
         onTrailing: () => {
           this.showPlansSheet = true;
         },
