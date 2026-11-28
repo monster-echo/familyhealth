@@ -30,3 +30,7 @@ node_modules/
 # 应用市场素材（本地保留，不上传）
 store-screenshots/
 release/
+
+# Python cache
+__pycache__/
+*.pyc

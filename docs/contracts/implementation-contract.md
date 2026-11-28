@@ -349,3 +349,97 @@ Index 负责：底部 3 Tab（今日/医档/设置）、首启 ConsentDialog、O
 2. 首启：隐私弹窗 → 同意 → 演示家庭数据（本人/爸爸/妈妈 + 4 份报告 + 5 个指标 + 今日 2/4 服药 + 3 条体征 + 1 条复查提醒）。
 3. 全链路可点：切成员 → 今日双环/已服 → 拍报告（示例/相册）→ 结构化归档 → 医档列表 → 趋势 → 设置各分组 → 会员页 → 隐私页 → 法律文书。
 4. 深浅色 + 长辈大字模式全页面无截断；异常只用语义色+箭头。
+
+## 9. 服务签名补充（v1.1，data-owner 必须按此实现，flow-owner 按此调用）
+
+```ts
+// services/IapService.ets
+export interface IapProductDisplay {
+  productId: string;
+  title: string;        // 「家康档 Pro 月卡」
+  priceText: string;    // 来自应用市场；未同步时用契约价格文案
+  period: string;       // 「每月」/「每年」
+  description: string;  // 权益一句话
+}
+export interface IapPurchaseResult {
+  ok: boolean;
+  tier: ProTier;        // 成功时为 'monthly' | 'yearly'
+  message: string;      // 失败原因，可直接 Toast
+}
+export class IapService {
+  static isSupported(): boolean;
+  static readonly defaultProducts: IapProductDisplay[];   // [monthly, yearly]
+  static async queryProducts(ctx: common.UIAbilityContext): Promise<IapProductDisplay[]>;
+  static async purchase(ctx: common.UIAbilityContext, productId: string): Promise<IapPurchaseResult>;
+  static async restore(ctx: common.UIAbilityContext): Promise<IapPurchaseResult>;
+}
+
+// services/CryptoVault.ets
+export class CryptoVault {
+  /** 入参可以是 photo picker uri 或沙箱路径；成功返回沙箱相对路径（如 reports/xxx.fhe），失败返回 '' */
+  static async encryptImage(ctx: common.UIAbilityContext, sourceUriOrPath: string): Promise<string>;
+  /** 解密到 cacheDir 临时文件，返回可直接给 Image() 的路径；失败返回 '' */
+  static async decryptToTemp(ctx: common.UIAbilityContext, relativePath: string): Promise<string>;
+  static async deleteImage(ctx: common.UIAbilityContext, relativePath: string): Promise<void>;
+}
+// ScanSheet 降级约定：encryptImage 返回 '' 时直接把原始 uri 存入 imagePaths 并注释 TODO；不得阻断归档。
+
+// services/ReportParser.ets
+export interface DrugDraft {
+  drugName: string;
+  dosageText: string;   // 如「0.5g · 1片」
+  mealTiming: MealTiming;
+  confidence: number;
+}
+export class ReportParser {
+  static parse(rawText: string, fallback: ParsedReportDraft | null): ParsedReportDraft;
+  static demoDraft(kind: number): ParsedReportDraft;
+  static demoRawText(kind: number): string;
+  static drugFromText(text: string): DrugDraft;
+}
+
+// services/OcrService.ets
+export class OcrService {
+  static available(): boolean;
+  /** 入参既支持 photo picker uri（file://media/...）也支持沙箱路径；失败返回 '' */
+  static async recognize(imageUriOrPath: string): Promise<string>;
+}
+
+// AppStore 供 EntryAbility/Index 使用的补充字段与方法（同样 @Trace/实现）
+// currentBreakpoint: BreakpointType
+// windowWidthVp: number; windowHeightVp: number
+// pendingTab: string; pendingAction: string
+// notifyExternalIntent(): void      // 外部 want 到达时通知 UI 切 Tab/触发动作
+// onAppForeground(): Promise<void>  // 回前台：重算今日剂量与漏服、处理卡片待确认、刷新卡片快照
+// onAppBackground(): void
+// consumePendingTab(): string       // Index 取一次后清空
+// consumePendingAction(): string
+
+## 10. DesignKit 组件 API 定稿（v1.2，已通过编译；参数名与 ArkUI 内置属性重名的已重命名）
+
+```ts
+NavBar({ title, subtitle, showLock, trailingIcon?, trailingText, onTrailing, onLock })
+SubPageBar({ title, rightText, onRight, onBack })
+GroupCard({ pad?, gap?, marginTop? }) { /* 尾随子组件 */ }
+RowDivider({ indent? })
+RowItem({ icon?, title, subtitle?, value?, valueDanger?, titleDanger?, showChevron?, toggle?, showToggle?, rowHeight?, onTap, onToggle })
+SectionTitle({ title, action?, onAction })
+PillButton({ label, variant?: 'primary'|'ghost'|'danger', active?, fullWidth?, compact?, onTap })
+IconButton({ icon, label, accent?, onTap })
+SegmentTabs({ options: string[], selected, onChange: (i: number) => void })
+SearchBox({ placeholder?, value?, onSearch: (t: string) => void })
+EmptyState({ icon?, title, desc?, action?, onAction })
+InfoBanner({ text, tone?: 'neutral'|'warn'|'danger' })
+FlagMark({ flag, isDark })
+StatusDot({ color, dotSize? })
+AvatarBadge({ name, preset, selected?, avatarSize? })
+MemberChip({ name, preset, selected?, alert?, onTap })
+Chip({ text, active?, onTap })
+SheetHeader({ title, subtitle?, onClose })
+KeyValueRow({ label, value, emphasize? })
+FormField({ label, placeholder?, value?, numeric?, onChange: (t: string) => void })
+RingProgress({ progress, ringSize?, stroke?, color? }) { /* 尾随中心内容 */ }
+FhToast.show(msg)
+```
+
+注意：`onClick`/`size`/`height`/`enabled` 作为 @Param 名会与 CustomComponent 内置属性冲突，**一律不要这样命名**；新组件回调统一用 `onTap`/`onAction`/`onChanged` 之类。

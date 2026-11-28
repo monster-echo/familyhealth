@@ -178,8 +178,8 @@ export struct RowItem {
   @Param showChevron: boolean = true;
   @Param toggle: boolean = false;
   @Param showToggle: boolean = false;
-  @Param height: number = 52;
-  @Param onClick: () => void = () => {
+  @Param rowHeight: number = 52;
+  @Param onTap: () => void = () => {
   };
   @Param onToggle: (on: boolean) => void = () => {
   };
@@ -239,11 +239,11 @@ export struct RowItem {
       }
     }
     .width('100%')
-    .height(this.height)
+    .height(this.rowHeight)
     .padding({ left: 14, right: 14 })
     .accessibilityText(this.title)
     .onClick(() => {
-      if (!this.showToggle) this.onClick();
+      if (!this.showToggle) this.onTap();
     })
   }
 }
@@ -282,10 +282,10 @@ export struct SectionTitle {
 export struct PillButton {
   @Param label: string = '';
   @Param variant: string = 'primary';
-  @Param enabled: boolean = true;
+  @Param active: boolean = true;
   @Param fullWidth: boolean = true;
   @Param compact: boolean = false;
-  @Param onClick: () => void = () => {
+  @Param onTap: () => void = () => {
   };
 
   private bg(): ResourceColor {
@@ -295,7 +295,8 @@ export struct PillButton {
   }
 
   private fg(): ResourceColor {
-    if (this.variant === 'primary' || this.variant === 'danger') return Color.White;
+    if (this.variant === 'primary') return $r('app.color.on_brand');
+    if (this.variant === 'danger') return $r('app.color.on_danger');
     return $r('app.color.text_primary');
   }
 
@@ -308,11 +309,11 @@ export struct PillButton {
       .fontColor(this.fg())
       .backgroundColor(this.bg())
       .borderRadius(Ds.radiusPill)
-      .enabled(this.enabled)
-      .opacity(this.enabled ? 1 : 0.4)
+      .enabled(this.active)
+      .opacity(this.active ? 1 : 0.4)
       .padding({ left: this.compact ? 16 : 20, right: this.compact ? 16 : 20 })
       .accessibilityText(this.label)
-      .onClick(() => this.onClick())
+      .onClick(() => this.onTap())
   }
 }
 
@@ -322,7 +323,7 @@ export struct IconButton {
   @Param icon: Resource = $r('app.media.ic_plus');
   @Param label: string = '';
   @Param accent: boolean = false;
-  @Param onClick: () => void = () => {
+  @Param onTap: () => void = () => {
   };
 
   build() {
@@ -330,13 +331,13 @@ export struct IconButton {
       Image(this.icon)
         .width(18)
         .height(18)
-        .fillColor(this.accent ? Color.White : $r('app.color.text_primary'))
+        .fillColor(this.accent ? $r('app.color.on_brand') : $r('app.color.text_primary'))
     }
     .width(36)
     .height(36)
     .backgroundColor(this.accent ? $r('app.color.brand_primary') : $r('app.color.lock_bg'))
     .accessibilityText(this.label)
-    .onClick(() => this.onClick())
+    .onClick(() => this.onTap())
   }
 }
 
@@ -504,7 +505,7 @@ export struct FlagMark {
           .fontColor(Formatters.flagColorStr(this.flag, this.isDark))
           .accessibilityText('偏低')
       } else if (this.flag === 'UNKNOWN') {
-        StatusDot({ color: $r('app.color.text_tertiary'), size: 5 })
+        StatusDot({ color: $r('app.color.text_tertiary'), dotSize: 5 })
       }
     }
     .width(16)
@@ -515,13 +516,13 @@ export struct FlagMark {
 @ComponentV2
 export struct StatusDot {
   @Param color: ResourceColor = Color.Gray;
-  @Param size: number = 6;
+  @Param dotSize: number = 6;
 
   build() {
     Column()
-      .width(this.size)
-      .height(this.size)
-      .borderRadius(this.size / 2)
+      .width(this.dotSize)
+      .height(this.dotSize)
+      .borderRadius(this.dotSize / 2)
       .backgroundColor(this.color)
   }
 }
@@ -532,21 +533,21 @@ export struct AvatarBadge {
   @Param name: string = '';
   @Param preset: number = 0;
   @Param selected: boolean = false;
-  @Param size: number = 28;
+  @Param avatarSize: number = 28;
 
   private colors(): string[] {
-    return ['#0D9488', '#0A59F7', '#B45309', '#7C3AED', '#BE185D', '#475569'];
+    return ['#0B6B62', '#0A4BB5', '#8A3E05', '#5B21B6', '#9D174D', '#334155'];
   }
 
   build() {
     Text(this.name.length > 0 ? this.name.substring(0, 1) : '?')
-      .fontSize(this.size * 0.42)
+      .fontSize(this.avatarSize * 0.42)
       .fontWeight(FontWeight.Medium)
       .fontColor(Color.White)
-      .width(this.size)
-      .height(this.size)
+      .width(this.avatarSize)
+      .height(this.avatarSize)
       .textAlign(TextAlign.Center)
-      .borderRadius(this.size / 2)
+      .borderRadius(this.avatarSize / 2)
       .backgroundColor(this.colors()[Math.abs(this.preset) % 6])
       .border({ width: this.selected ? 2 : 0, color: $r('app.color.bg_elevated') })
   }
@@ -559,23 +560,23 @@ export struct MemberChip {
   @Param preset: number = 0;
   @Param selected: boolean = false;
   @Param alert: boolean = false;
-  @Param onClick: () => void = () => {
+  @Param onTap: () => void = () => {
   };
 
   build() {
     Row({ space: 6 }) {
-      AvatarBadge({ name: this.name, preset: this.preset, selected: false, size: 22 })
+      AvatarBadge({ name: this.name, preset: this.preset, selected: false, avatarSize: 22 })
       Text(this.name)
         .fontSize(Ds.control())
         .fontWeight(this.selected ? FontWeight.Medium : FontWeight.Regular)
-        .fontColor(this.selected ? Color.White : $r('app.color.text_primary'))
+        .fontColor(this.selected ? $r('app.color.on_brand') : $r('app.color.text_primary'))
         .maxLines(1)
       if (this.alert) {
         Column()
           .width(6)
           .height(6)
           .borderRadius(3)
-          .backgroundColor(this.selected ? Color.White : $r('app.color.danger'))
+          .backgroundColor(this.selected ? $r('app.color.on_danger') : $r('app.color.danger'))
       }
     }
     .height(34)
@@ -583,7 +584,7 @@ export struct MemberChip {
     .borderRadius(Ds.radiusPill)
     .backgroundColor(this.selected ? $r('app.color.brand_primary') : $r('app.color.bg_fill'))
     .accessibilityText(this.name)
-    .onClick(() => this.onClick())
+    .onClick(() => this.onTap())
   }
 }
 
@@ -592,7 +593,7 @@ export struct MemberChip {
 export struct Chip {
   @Param text: string = '';
   @Param active: boolean = false;
-  @Param onClick: () => void = () => {
+  @Param onTap: () => void = () => {
   };
 
   build() {
@@ -604,7 +605,7 @@ export struct Chip {
       .borderRadius(Ds.radiusPill)
       .backgroundColor(this.active ? $r('app.color.brand_soft') : $r('app.color.bg_fill'))
       .accessibilityText(this.text)
-      .onClick(() => this.onClick())
+      .onClick(() => this.onTap())
   }
 }
 
@@ -724,7 +725,7 @@ export struct FormField {
 @ComponentV2
 export struct RingProgress {
   @Param progress: number = 0;
-  @Param size: number = 96;
+  @Param ringSize: number = 96;
   @Param stroke: number = 8;
   @Param color: ResourceColor = $r('app.color.brand_primary');
   @BuilderParam center: () => void = this.emptyCenter;
@@ -736,15 +737,15 @@ export struct RingProgress {
   build() {
     Stack() {
       Progress({ value: Math.max(0, Math.min(1, this.progress)) * 100, total: 100, type: ProgressType.Ring })
-        .width(this.size)
-        .height(this.size)
+        .width(this.ringSize)
+        .height(this.ringSize)
         .color(this.color)
         .style({ strokeWidth: this.stroke })
         .backgroundColor($r('app.color.progress_track'))
       this.center()
     }
-    .width(this.size)
-    .height(this.size)
+    .width(this.ringSize)
+    .height(this.ringSize)
   }
 }
 
