@@ -1,0 +1,30 @@
+{
+  "shortcuts": [
+    {
+      "shortcutId": "shortcut_confirm",
+      "label": "今日服药",
+      "icon": "$media:ic_shortcut_pill",
+      "wants": [
+        {
+          "bundleName": "tech.zhongbei.familyhealth",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility",
+          "parameters": { "tab": "1" }
+        }
+      ]
+    },
+    {
+      "shortcutId": "shortcut_scan",
+      "label": "拍报告归档",
+      "icon": "$media:ic_shortcut_scan",
+      "wants": [
+        {
+          "bundleName": "tech.zhongbei.familyhealth",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility",
+          "parameters": { "tab": "0", "action": "scan" }
+        }
+      ]
+    }
+  ]
+}

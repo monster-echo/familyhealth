@@ -1,0 +1,18 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/ReportDetailPage",
+    "pages/TrendPage",
+    "pages/MemberEditPage",
+    "pages/PlanEditPage",
+    "pages/VitalRecordPage",
+    "pages/FamilySharePage",
+    "pages/ProStorePage",
+    "pages/PrivacySecurityPage",
+    "pages/LegalDocPage",
+    "pages/AboutPage",
+    "pages/SummaryPage",
+    "pages/FollowUpPage",
+    "pages/MedicationHistoryPage"
+  ]
+}

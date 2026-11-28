@@ -1,0 +1,22 @@
+{
+  "forms": [
+    {
+      "name": "nextDose",
+      "displayName": "$string:widget_next_dose_display_name",
+      "description": "$string:widget_next_dose_desc",
+      "src": "./ets/widget/pages/NextDoseCard.ets",
+      "uiSyntax": "arkts",
+      "window": {
+        "designWidth": 720,
+        "autoDesignWidth": true
+      },
+      "colorMode": "auto",
+      "isDynamic": true,
+      "isDefault": true,
+      "updateEnabled": true,
+      "updateDuration": 2,
+      "defaultDimension": "2*2",
+      "supportDimensions": ["2*2", "2*4"]
+    }
+  ]
+}

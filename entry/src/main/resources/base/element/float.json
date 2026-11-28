@@ -1,0 +1,7 @@
+{
+  "float": [
+    { "name": "row_height", "value": "52vp" },
+    { "name": "card_radius", "value": "16vp" },
+    { "name": "sheet_radius", "value": "28vp" }
+  ]
+}

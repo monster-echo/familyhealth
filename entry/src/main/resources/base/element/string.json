@@ -1,0 +1,9 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "家康档 家庭健康档案与用药守护核心模块" },
+    { "name": "EntryAbility_desc", "value": "家康档 家庭健康自测与医档管家" },
+    { "name": "EntryAbility_label", "value": "家康档" },
+    { "name": "widget_next_dose_display_name", "value": "下次服药" },
+    { "name": "widget_next_dose_desc", "value": "抬眼看下次服药时间，可直接确认已服" }
+  ]
+}

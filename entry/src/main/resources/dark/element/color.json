@@ -1,0 +1,31 @@
+{
+  "color": [
+    { "name": "start_window_background", "value": "#000000" },
+    { "name": "bg_page", "value": "#000000" },
+    { "name": "bg_card", "value": "#1C1C1E" },
+    { "name": "bg_elevated", "value": "#2C2C2E" },
+    { "name": "bg_fill", "value": "#12FFFFFF" },
+    { "name": "bg_sheet", "value": "#1C1C1E" },
+    { "name": "brand_primary", "value": "#2DD4BF" },
+    { "name": "brand_soft", "value": "#242DD4BF" },
+    { "name": "brand_deep", "value": "#5EEAD4" },
+    { "name": "text_primary", "value": "#F2F2F7" },
+    { "name": "text_secondary", "value": "#98989D" },
+    { "name": "text_tertiary", "value": "#636366" },
+    { "name": "separator", "value": "#52545458" },
+    { "name": "warn", "value": "#FF9F0A" },
+    { "name": "danger", "value": "#FF453A" },
+    { "name": "success", "value": "#30D158" },
+    { "name": "scrim", "value": "#73000000" },
+    { "name": "toast_bg", "value": "#E62C2C2E" },
+    { "name": "lock_bg", "value": "#1AFFFFFF" },
+    { "name": "tab_bar", "value": "#0B0B0C" },
+    { "name": "card_border", "value": "#1FFFFFFF" },
+    { "name": "avatar_tint", "value": "#242DD4BF" },
+    { "name": "progress_track", "value": "#1AF2F2F7" },
+    { "name": "input_bg", "value": "#12FFFFFF" },
+    { "name": "chart_band", "value": "#242DD4BF" },
+    { "name": "chart_line", "value": "#2DD4BF" },
+    { "name": "chart_grid", "value": "#52545458" }
+  ]
+}
